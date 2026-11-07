@@ -10,7 +10,9 @@
 <script src="/parseJwt.js"></script>
 <link rel="shortcut icon" type="image/svg+xml" href="/logo.svg" />
 <link rel="icon" sizes="any" type="image/svg+xml" href="/logo.svg">
-{{ with .Params.components }}{{ range . }}
+<!-- header.html puts a dtz-clipboard next to the identity on every page -->
+<script type="module" src="/js/dtz-clipboard.js"></script>
+{{ with .Params.components }}{{ range . }}{{ if ne . "dtz-clipboard" }}
 <script type="module" src="/js/{{ . }}.js"></script>
-{{ end }}{{ end }}
+{{ end }}{{ end }}{{ end }}
 </head>
