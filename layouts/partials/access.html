@@ -1,0 +1,46 @@
+{{- /* a site of a service names it in its config: [params] service = "rss2email".
+       the page is then only shown in a context whose token has the role of the
+       service, else the notice below takes its place. a site without the
+       parameter is not checked */ -}}
+<div id="notAvailable" style="flex-grow:1;display:none;align-items:center;justify-content:center;">
+    <div class="text-center m-4" style="max-width:32em;">
+        <h4 id="notAvailableTitle"></h4>
+        <p id="notAvailableText"></p>
+        <a class="btn btn-outline-success" href="https://dtz.rocks/">go to dtz.rocks</a>
+    </div>
+</div>
+<script>
+    const SERVICE = {{ .Site.Params.service | default "" }};
+    // read when needed: the token can expire, or another tab can change the
+    // context, while the page is open
+    function currentSession() {
+        const session = parseJwt(Cookies.get('dtz-auth'));
+        return session && session.exp * 1000 > Date.now() ? session : null;
+    }
+    function hasServiceRole(session) {
+        return (session.roles || []).includes(`https://dtz.rocks/${SERVICE}/admin/${session.scope}`);
+    }
+    function showNotAvailable(session) {
+        const missing = !hasServiceRole(session);
+        document.querySelector('#notAvailableTitle').textContent = missing
+            ? `${SERVICE} is not available in this context`
+            : 'No access in this context';
+        document.querySelector('#notAvailableText').textContent = missing
+            ? 'Switch to another context in the menu above, or enable the service for this context on dtz.rocks.'
+            : 'What you opened may belong to another context. You can switch the context in the menu above.';
+        document.querySelector('#notAvailable').style.display = 'flex';
+        const page = document.querySelector('#page');
+        if (page) {
+            page.style.display = 'none';
+        }
+    }
+    (function () {
+        const session = SERVICE && currentSession();
+        if (session && !hasServiceRole(session)) {
+            showNotAvailable(session);
+            // baseof.html closes this template after the page. what is inside
+            // is not rendered and its scripts do not run
+            document.write('<template>');
+        }
+    })();
+</script>

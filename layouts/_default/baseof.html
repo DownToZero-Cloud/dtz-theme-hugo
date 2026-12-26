@@ -3,7 +3,8 @@
 {{- partial "head.html" . -}}
 <body style="display: flex;flex-direction: column;min-height: 100vh;">
     {{- partial "header.html" . -}}
-    <div style="flex-grow:1;display:flex;flex-direction: column;">
+    {{- partial "access.html" . -}}
+    <div id="page" style="flex-grow:1;display:flex;flex-direction: column;">
         {{- block "main" . }}{{- end }}
     </div>
     {{ with .File }}
@@ -22,6 +23,8 @@
     </style>
     {{ end }}
     {{ end }}
+    {{- /* ends the template access.html opens when the service is not available, else without effect */ -}}
+    </template>
     {{- partial "footer.html" . -}}
     {{- partial "scripts.html" . -}}
     <style>
