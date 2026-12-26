@@ -1,12 +1,17 @@
 <script>
+    // `user` is only read at page load, the token can expire while the page is open
+    function hasValidSession() {
+        const session = parseJwt(Cookies.get('dtz-auth'));
+        return !!session && session.exp * 1000 > Date.now();
+    }
     async function dtzfetch(url, options) {
         return fetch(url, options).then(r => {
             if (r.status == 401) {
                 // if the user has a valid session, the 401 means missing role for this service
-                if (typeof user !== 'undefined' && user) {
+                if (hasValidSession()) {
                     window.location = "https://dtz.rocks";
                 } else if (window.location.href.indexOf("https://identity.dtz.rocks/login") == -1) {
-                    window.location = "https://identity.dtz.rocks/login?rd=" + encodeURI(window.location.href);
+                    window.location = "https://identity.dtz.rocks/login?rd=" + encodeURIComponent(window.location.href);
                 }
             } else if (r.status == 500) {
                 alert("request failed with status 500: " + url);

@@ -109,7 +109,7 @@
             if(r.status == 401){
                 // only redirect if not already on login page
                 if (window.location.href.indexOf("https://identity.dtz.rocks/login") == -1) {
-                    window.location="https://identity.dtz.rocks/login?rd="+encodeURI(window.location.href);
+                    window.location="https://identity.dtz.rocks/login?rd="+encodeURIComponent(window.location.href);
                 }
             }else{
                 return r.json();
@@ -161,7 +161,7 @@
                     if (window.location.hash != '#noredirect') {
                         // only redirect if not already on login page
                         if (window.location.href.indexOf("https://identity.dtz.rocks/login") == -1) {
-                            window.location="https://identity.dtz.rocks/login?rd="+encodeURI(url);
+                            window.location="https://identity.dtz.rocks/login?rd="+encodeURIComponent(url);
                         }
                     }
                 }
@@ -214,7 +214,7 @@
                         if(r.status == 401){
                             // only redirect if not already on login page
                             if (window.location.href.indexOf("https://identity.dtz.rocks/login") == -1) {
-                              window.location="https://identity.dtz.rocks/login/?rd="+encodeURI(window.location.href);
+                              window.location="https://identity.dtz.rocks/login/?rd="+encodeURIComponent(window.location.href);
                             }
                         }else{
                             return r.json();
@@ -243,7 +243,7 @@
                 if(r.status == 401){
                     // only redirect if not already on login page
                     if (window.location.href.indexOf("https://identity.dtz.rocks/login") == -1) {
-                        window.location="https://identity.dtz.rocks/login?rd="+encodeURI(window.location.href);
+                        window.location="https://identity.dtz.rocks/login?rd="+encodeURIComponent(window.location.href);
                     }
                 }else{
                     return r.json();
@@ -276,7 +276,7 @@
                                 if(r.status == 401){
                                     // only redirect if not already on login page
                                     if (window.location.href.indexOf("https://identity.dtz.rocks/login") == -1) {
-                                        window.location="https://identity.dtz.rocks/login?rd="+encodeURI(window.location.href);
+                                        window.location="https://identity.dtz.rocks/login?rd="+encodeURIComponent(window.location.href);
                                     }
                                 }else{
                                     return r.json();
